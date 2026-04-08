@@ -1,0 +1,440 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .slide { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); background: var(--color-background-primary); padding: 2rem 2rem 1.5rem; margin-bottom: 2rem; }
+  .slide-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .slide-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.25rem; }
+  .slide-sub { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.25rem 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; }
+  .tag-teal { background: #E1F5EE; color: #0F6E56; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .tag-amber { background: #FAEEDA; color: #854F0B; }
+  .tag-coral { background: #FAECE7; color: #993C1D; }
+  .tag-blue { background: #E6F1FB; color: #185FA5; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.4rem; }
+  .card-body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+  .num { font-size: 28px; font-weight: 500; color: var(--color-text-primary); }
+  .num-label { font-size: 12px; color: var(--color-text-secondary); }
+  .row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-teal { background: #1D9E75; }
+  .dot-purple { background: #7F77DD; }
+  .dot-amber { background: #BA7517; }
+  .dot-coral { background: #D85A30; }
+  .dot-blue { background: #378ADD; }
+  .row-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+  .timeline { display: flex; gap: 0; margin-bottom: 1.5rem; }
+  .phase { flex: 1; padding: 1rem; border-radius: var(--border-radius-md); position: relative; }
+  .phase-num { font-size: 11px; font-weight: 500; margin-bottom: 0.25rem; }
+  .phase-title { font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
+  .phase-date { font-size: 11px; }
+  .phase-arrow { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); z-index: 1; font-size: 16px; color: var(--color-text-tertiary); }
+  .big-quote { font-size: 15px; font-weight: 500; color: var(--color-text-primary); line-height: 1.6; border-left: 3px solid #7F77DD; padding-left: 1rem; margin: 1rem 0; }
+  .ref { font-size: 11px; color: var(--color-text-tertiary); margin-top: 0.25rem; }
+  .highlight-box { border: 0.5px solid var(--color-border-tertiary); border-left: 3px solid #1D9E75; border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .kol-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .kol-row:last-child { border-bottom: none; }
+  .funnel-step { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .funnel-step:last-child { border-bottom: none; }
+  .funnel-icon { width: 32px; height: 32px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+</style>
+
+<div style="padding: 0.5rem 0;">
+
+  <div class="slide">
+    <div class="slide-label">Slide 01 — 封面</div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div class="slide-title" style="font-size:26px;">REVL 台北開幕行銷策略</div>
+        <div class="slide-sub">以社群為核心的精品健身房市場進入計畫<br>2025 年 4 月 – 7 月</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tag tag-teal">IG 社群行銷</span>
+          <span class="tag tag-purple">KOL 合作</span>
+          <span class="tag tag-amber">品牌聯名</span>
+          <span class="tag tag-coral">社群活動</span>
+          <span class="tag tag-blue">LINE 導流</span>
+        </div>
+      </div>
+      <div style="text-align:right; color: var(--color-text-tertiary); font-size:12px;">Prepared by Breakerz × REVL</div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 02 — 為什麼第一場活動和初期行銷最關鍵？</div>
+    <div class="slide-title">開幕前的 8 週，決定了開幕後的 6 個月</div>
+    <div class="slide-sub">參考國際精品健身房案例的核心洞察</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="tag tag-teal" style="margin-bottom:0.75rem;">Barry's Bootcamp</div>
+        <div class="card-body">進入新市場時，透過高端公寓歡迎禮包投放試課票，直接觸及目標客群（高所得、健康意識強的都市人），讓品牌在開幕前就建立起「質感生活方式」的形象。</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-purple" style="margin-bottom:0.75rem;">Gymshark</div>
+        <div class="card-body">將 KOL 視為長期社群夥伴而非廣告版位。初期集中資源在少數高信任度的健身 KOL，透過真實內容建立品牌可信度，再逐步擴散。</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-amber" style="margin-bottom:0.75rem;">Lululemon</div>
+        <div class="card-body">在實體店開幕前，先用社群活動（戶外瑜珈課）吸引目標客群聚集，讓品牌的第一印象是「我的社群」而不是「一間新店」。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="big-quote">「開幕前的每一個動作，都是在建立社群記憶。人們加入 REVL 不只是為了訓練，是為了找到自己的族群。」</div>
+    <div class="ref">— 參考 Glofox 2025 boutique fitness studio 報告：先建立歸屬感，轉化才有力道</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 03 — 整體時間線</div>
+    <div class="slide-title">三階段行銷路線圖</div>
+    <div class="slide-sub">從零開始打造台北健身圈的品牌認知</div>
+    <div class="timeline">
+      <div class="phase" style="background:#E1F5EE; margin-right:1rem;">
+        <div class="phase-num" style="color:#0F6E56;">Phase 1</div>
+        <div class="phase-title" style="color:#085041;">造勢期</div>
+        <div class="phase-date" style="color:#1D9E75;">4月初 – 5月底（8週）</div>
+        <div class="phase-arrow">→</div>
+      </div>
+      <div class="phase" style="background:#FAEEDA; margin-right:1rem;">
+        <div class="phase-num" style="color:#854F0B;">Phase 2</div>
+        <div class="phase-title" style="color:#633806;">開幕期</div>
+        <div class="phase-date" style="color:#BA7517;">6月（4週）</div>
+        <div class="phase-arrow">→</div>
+      </div>
+      <div class="phase" style="background:#EEEDFE;">
+        <div class="phase-num" style="color:#3C3489;">Phase 3</div>
+        <div class="phase-title" style="color:#26215C;">成長期</div>
+        <div class="phase-date" style="color:#534AB7;">7月之後</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div>
+        <div class="card-title">造勢期目標</div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">IG 帳號從零建立，穩定發文</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">LINE waitlist 名單累積</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">KOL 合作啟動（2–3 位）</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">品牌合作洽談（Saucony、Garmin）</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">5 月社群跑步活動（80–100 人）</div></div>
+      </div>
+      <div>
+        <div class="card-title">開幕期目標</div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">Grand Opening OG 會員派對</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">KOL 密集推廣（4–6 位）</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">Social Saturday 週週產出內容</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">首月目標：200–300 付費會員</div></div>
+      </div>
+      <div>
+        <div class="card-title">成長期目標</div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">月增 800–1,200 粉絲</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">會員留存率 > 80%</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">UGC 飛輪啟動，KOL 逐步遞減</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">REVL 從健身房 → 生活方式品牌</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="border-left: 3px solid #1D9E75;">
+    <div class="slide-label">Slide 04 — ★ 核心策略重點（新增）</div>
+    <div class="slide-title">第一場活動的最佳實踐：「Community First」進場模型</div>
+    <div class="slide-sub">整合 Barry's、Lululemon、Gymshark 的成功要素，為 REVL 台北量身設計</div>
+
+    <div class="highlight-box">
+      <div class="card-title" style="font-size:14px; margin-bottom:0.5rem;">核心原則：讓人們先愛上「這個社群」，再愛上「這間健身房」</div>
+      <div class="card-body">精品健身品牌的研究一致指出：前 100 位會員的加入，靠的不是廣告，而是「我找到了我的族群」的感受。第一場戶外活動是 REVL 台北最重要的「社群記憶植入點」。</div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">5 月活動設計原則</div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text"><strong style="font-weight:500;">不辦試課，辦體驗</strong> — 戶外跑步活動讓人感受到 REVL 的訓練文化和社群氛圍，而不是坐在健身房聽簡介</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text"><strong style="font-weight:500;">稀缺感設計</strong> — 限額 100 人，需要報名，有 waitlist。「不容易進來」讓到場者感到這個社群是值得驕傲的</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text"><strong style="font-weight:500;">品牌包圍感</strong> — 活動中有 Saucony 跑鞋體驗、Garmin 數據追蹤、REVL 品牌物件，讓大家一整天都在接觸品牌</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text"><strong style="font-weight:500;">內容爆發日</strong> — KOL + 專業攝影同步在場，活動當天產出 10–15 則 IG 內容，讓沒到場的人後悔</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text"><strong style="font-weight:500;">轉化漏斗封閉</strong> — 活動現場有 Early Bird 方案報名二維碼，LINE 官方帳號當場掃碼加入</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">國際案例參考</div>
+        <div class="card" style="margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span class="card-title">Lululemon — #SeawheezHalfMarathon</span>
+            <span class="tag tag-teal">最相關</span>
+          </div>
+          <div class="card-body">開幕前辦戶外跑步活動，讓品牌的第一個「城市記憶」是運動社群，而非零售空間。REVL × Breakerz 的路線與此高度一致。</div>
+        </div>
+        <div class="card" style="margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span class="card-title">Barry's Bootcamp — 新城市進場策略</span>
+            <span class="tag tag-purple">OG 心理學</span>
+          </div>
+          <div class="card-body">「OG 成員」框架：第一批加入的人享有專屬待遇，形成「創始會員」認同感，自然成為品牌大使，主動推薦周遭朋友。</div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span class="card-title">Gymshark — KOL 作為社群成員</span>
+            <span class="tag tag-amber">擴散策略</span>
+          </div>
+          <div class="card-body">KOL 出席活動不只是「業配」，而是以社群成員身分參與，拍出的內容更真實可信，轉化率顯著高於純廣告合作。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 05 — 轉化漏斗設計</div>
+    <div class="slide-title">從陌生人到付費會員的完整路徑</div>
+    <div class="slide-sub">每個觸點都有明確的下一步</div>
+    <div class="funnel-step">
+      <div class="funnel-icon" style="background:#E1F5EE; color:#0F6E56;">01</div>
+      <div style="flex:1;">
+        <div class="card-title">發現 REVL（4月）</div>
+        <div class="card-body">IG 教育型內容 → KOL 介紹文 → 朋友分享 → 搜尋 Hyrox 相關內容</div>
+      </div>
+      <span class="tag tag-teal">認知</span>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon" style="background:#EEEDFE; color:#534AB7;">02</div>
+      <div style="flex:1;">
+        <div class="card-title">開始追蹤 + 加入 LINE（4–5月）</div>
+        <div class="card-body">IG 按讚追蹤 → 掃碼加入 LINE → 收到 Early Bird 優惠推播 → 報名 Community Run</div>
+      </div>
+      <span class="tag tag-purple">興趣</span>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon" style="background:#FAEEDA; color:#854F0B;">03</div>
+      <div style="flex:1;">
+        <div class="card-title">參加 Community Run（5月）</div>
+        <div class="card-body">實體體驗 REVL 品牌文化 → 現場掃碼看 Pre-sale 方案 → 朋友圈照片擴散</div>
+      </div>
+      <span class="tag tag-amber">體驗</span>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon" style="background:#FAECE7; color:#993C1D;">04</div>
+      <div style="flex:1;">
+        <div class="card-title">Pre-sale 早鳥加入（5–6月）</div>
+        <div class="card-body">LINE 推播限時優惠 → 活動後 48 小時轉化高峰 → 拉朋友一起報名（Buddy Pass）</div>
+      </div>
+      <span class="tag tag-coral">轉化</span>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon" style="background:#E6F1FB; color:#185FA5;">05</div>
+      <div style="flex:1;">
+        <div class="card-title">OG 成員 + UGC 飛輪（6月+）</div>
+        <div class="card-body">Social Saturday 拍照打卡 → 標記 @REVL_taipei → 成為品牌大使 → 帶來下一批會員</div>
+      </div>
+      <span class="tag tag-blue">留存 + 擴散</span>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 06 — KOL 策略</div>
+    <div class="slide-title">前重後輕：用 KOL 引爆，用 UGC 維持</div>
+    <div class="slide-sub">參考 Gymshark 「KOL 作為社群成員」模型</div>
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden;">
+      <div style="display:grid; grid-template-columns: 1fr 1.5fr 1.5fr 1fr; background: var(--color-background-secondary); padding: 0.6rem 1rem; font-size:12px; font-weight:500; color: var(--color-text-secondary);">
+        <span>月份</span><span>KOL 數量</span><span>策略重點</span><span>預算強度</span>
+      </div>
+      <div class="kol-row" style="padding: 0.6rem 1rem;">
+        <span class="tag tag-teal">4月</span>
+        <span style="font-size:13px; color: var(--color-text-primary);">2–3 位</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">建立品牌認知，帶 IG 追蹤和 LINE 加入</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">★★☆</span>
+      </div>
+      <div class="kol-row" style="padding: 0.6rem 1rem;">
+        <span class="tag tag-amber">5月</span>
+        <span style="font-size:13px; color: var(--color-text-primary);">4–6 位</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">密集推廣 + 出席 Community Run + 活動內容產出</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">★★★</span>
+      </div>
+      <div class="kol-row" style="padding: 0.6rem 1rem;">
+        <span class="tag tag-coral">6月</span>
+        <span style="font-size:13px; color: var(--color-text-primary);">4–6 位</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">開幕週推波，拍攝場館和教練故事內容</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">★★★</span>
+      </div>
+      <div class="kol-row" style="padding: 0.6rem 1rem;">
+        <span class="tag tag-purple">7月+</span>
+        <span style="font-size:13px; color: var(--color-text-primary);">1–2 位或暫停</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">靠 UGC 和口碑維持，KOL 轉顧問角色</span>
+        <span style="font-size:13px; color: var(--color-text-secondary);">★☆☆</span>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">KOL 篩選標準（Gymshark 模型）</div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">追蹤數 5K–50K（精準觸及 > 大量觸及）</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">本人真實在訓練（健身 / 跑步 / Hyrox）</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">台北在地生活受眾</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">外籍或中外混合粉絲佳</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">合作方式</div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">以「品牌夥伴」框架邀請，不只是廣告商</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">給予 OG 會員資格 + 獨家體驗</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">活動現場出席 + 自然內容產出優先</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">成效追蹤：帶入 LINE 人數 / 試課人數</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 07 — 品牌合作策略</div>
+    <div class="slide-title">用品牌聯名提升 REVL 的市場定位</div>
+    <div class="slide-sub">選擇調性相符的品牌，讓合作本身就是內容</div>
+    <div class="grid3">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <div class="card-title">Saucony</div>
+          <span class="tag tag-teal">最優先</span>
+        </div>
+        <div class="card-body">關係最熟，啟動最快。Community Run 主要贊助商，現場跑鞋試穿體驗，雙方 IG 互推。</div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <div class="card-title">Garmin</div>
+          <span class="tag tag-teal">最優先</span>
+        </div>
+        <div class="card-body">台灣總部在林口，在地合作意願高。活動數據追蹤內容，手錶體驗區，教練課程數據可視化。</div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <div class="card-title">On Running</div>
+          <span class="tag tag-teal">最優先</span>
+        </div>
+        <div class="card-body">品牌調性與 REVL 高度一致（premium、科技感）。適合教練穿搭合作，聯名開幕內容。</div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <div class="card-title">adidas</div>
+          <span class="tag tag-purple">第二優先</span>
+        </div>
+        <div class="card-body">老闆指定品牌。適合開幕活動聯名，教練團服裝贊助，大型活動聲量加乘。</div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <div class="card-title">Hyperice</div>
+          <span class="tag tag-purple">第二優先</span>
+        </div>
+        <div class="card-body">恢復設備品牌，場館內恢復區贊助。強化「訓練 + 恢復」的完整品牌體驗敘事。</div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <div class="card-title">合作形式</div>
+          <span class="tag tag-amber">5 種</span>
+        </div>
+        <div class="card-body">活動冠名 / 場館置入 / 聯名內容 / 會員專屬折扣 / 教練穿搭贊助</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 08 — LINE 官方帳號作為轉化核心</div>
+    <div class="slide-title">IG 吸引注意力，LINE 完成轉化</div>
+    <div class="slide-sub">台灣市場特性：LINE 滲透率超過 90%，2,100 萬活躍用戶</div>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">LINE 的角色：轉化漏斗中樞</div>
+        <div class="row"><div class="dot dot-blue"></div><div class="row-text">IG → LINE 是台灣消費者最自然的行動路徑</div></div>
+        <div class="row"><div class="dot dot-blue"></div><div class="row-text">F45 台灣所有試課預約都透過 LINE 完成</div></div>
+        <div class="row"><div class="dot dot-blue"></div><div class="row-text">分眾標籤（Hyrox 備賽 / 一般健身 / 新手）做個人化推播</div></div>
+        <div class="row"><div class="dot dot-blue"></div><div class="row-text">自動歡迎訊息 + Early Bird 優惠立即觸發</div></div>
+        <div class="row"><div class="dot dot-blue"></div><div class="row-text">每週 1–2 則推播：課表亮點、活動、限時優惠</div></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:0.75rem;">
+          <div class="card-title" style="margin-bottom:0.5rem;">活動當天 LINE 加入目標</div>
+          <div style="display:flex; gap:1rem;">
+            <div><div class="num">80+</div><div class="num-label">Community Run 到場人數</div></div>
+            <div><div class="num">70+</div><div class="num-label">LINE 官方帳號加入數</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:0.5rem;">預估轉化路徑（Breakerz 社群）</div>
+          <div class="row"><div class="dot dot-teal"></div><div class="row-text">703 位 Breakerz 活躍成員</div></div>
+          <div class="row"><div class="dot dot-teal"></div><div class="row-text">→ 預估 70 人試課</div></div>
+          <div class="row"><div class="dot dot-teal"></div><div class="row-text">→ 預估 28 位付費會員（40% 轉化）</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 09 — 首月目標與 KPI</div>
+    <div class="slide-title">200–300 位付費會員（開幕首月）</div>
+    <div class="slide-sub">達成條件全部具備時的合理預測</div>
+    <div class="grid4">
+      <div class="card" style="text-align:center;">
+        <div class="num">8週</div>
+        <div class="num-label">完整造勢期</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="num">10+</div>
+        <div class="num-label">KOL（5–6月累計）</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="num">5</div>
+        <div class="num-label">品牌合作夥伴</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="num">NT$30K</div>
+        <div class="num-label">月廣告預算上限</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="grid3">
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">IG 成長 KPI</div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">開幕前：1,500–2,000 粉絲</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">首月：3,000–4,000 粉絲</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">互動率 > 5%</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">社群活動 KPI</div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">Community Run 到場 80–100 人</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">活動 IG 觸及 > 20,000</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">活動後 LINE 新增 > 70 人</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">會員轉化 KPI</div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">Pre-sale 早鳥：50–80 位</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">開幕首月：200–300 位</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">Breakerz 社群貢獻 ~28 位</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-label">Slide 10 — 我們提供的服務範圍</div>
+    <div class="slide-title">Breakerz 作為 REVL 台北的在地行銷夥伴</div>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">社群與內容</div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">IG 內容策略 + 每月 16–20 則雙語貼文</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">社群互動管理（留言、DM、用戶標記回應）</div></div>
+        <div class="row"><div class="dot dot-teal"></div><div class="row-text">LINE 官方帳號建置與日常營運</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">合作與活動</div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">KOL 媒合、合約、成效追蹤</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">品牌合作洽談與執行（Saucony 等）</div></div>
+        <div class="row"><div class="dot dot-purple"></div><div class="row-text">每月一場社群活動企劃（首場 Community Run）</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">數據與策略</div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">雙週數據報告（IG + LINE + 會員轉化）</div></div>
+        <div class="row"><div class="dot dot-amber"></div><div class="row-text">月度策略會議，即時調整方向</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.75rem;">Breakerz 社群資產</div>
+        <div class="row"><div class="dot dot-coral"></div><div class="row-text">703 位活躍成員，25–35 歲中外混合</div></div>
+        <div class="row"><div class="dot dot-coral"></div><div class="row-text">10K IG 粉絲，與 REVL 目標客群高度重疊</div></div>
+        <div class="row"><div class="dot dot-coral"></div><div class="row-text">Hyrox / 跑步 / 功能性訓練社群連結</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
